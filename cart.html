@@ -1,0 +1,351 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your Cart — Chinese Wok</title>
+<style>
+  :root{
+    --bg:#000; --panel:#0f0f0f; --gold:#d9a81b; --muted:#bfbfbf; --accent:#ffb74d; --danger:#ff5252;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",sans-serif;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased}
+  header{background:#111;padding:18px;text-align:center;border-bottom:2px solid var(--gold)}
+  header h1{color:var(--gold);margin:0;font-size:1.3rem}
+  main{max-width:1100px;margin:24px auto;padding:16px;}
+  .layout{display:grid;grid-template-columns:1fr 360px;gap:20px}
+  @media(max-width:900px){ .layout{grid-template-columns:1fr} }
+
+  /* cart list */
+  .cart-list{background:linear-gradient(180deg,#111,#0f0f0f);padding:12px;border-radius:12px;border:1px solid rgba(217,168,27,0.06)}
+  .cart-item{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03)}
+  .cart-item:last-child{border-bottom:none}
+  .thumb{width:86px;height:70px;border-radius:8px;object-fit:cover;background:#222}
+  .item-info{flex:1}
+  .item-info h4{margin:0;color:var(--gold);font-size:1rem}
+  .item-info p{margin:6px 0 0;color:var(--muted);font-size:0.9rem}
+  .qty-controls{display:flex;align-items:center;gap:8px}
+  .qty-controls button{background:#222;border:1px solid rgba(255,255,255,0.05);color:#fff;padding:6px 8px;border-radius:6px;cursor:pointer}
+  .remove-btn{background:transparent;border:none;color:var(--danger);cursor:pointer;font-weight:700}
+
+  /* summary panel */
+  .summary{background:linear-gradient(180deg,#111,#0f0f0f);padding:18px;border-radius:12px;border:1px solid rgba(217,168,27,0.06)}
+  .summary h3{color:var(--gold);margin:0 0 12px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+  .row:last-child{border-bottom:none}
+  .muted{color:var(--muted);font-size:0.95rem}
+  .big{font-weight:800;color:#ffd54f}
+
+  /* tip, cutlery, coupon */
+  .options{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .tip-buttons{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:#111;border:1px solid rgba(217,168,27,0.06);padding:8px 10px;border-radius:8px;cursor:pointer}
+  .chip.active{background:var(--gold);color:#000}
+  .coupon{display:flex;gap:8px}
+  .coupon input{flex:1;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:#000;color:#fff}
+  .apply-btn{background:var(--gold);border:none;padding:8px 12px;border-radius:6px;color:#000;font-weight:700;cursor:pointer}
+
+  /* COOKING INSTRUCTIONS BOX */
+  #instructionBox{
+    background:#111;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.08);
+    margin-top:12px;
+  }
+  #instructionBox h4{
+    margin:0;
+    color:var(--gold);
+    font-size:1rem;
+  }
+  #cookingNotes{
+    width:100%;
+    margin-top:8px;
+    padding:10px;
+    min-height:70px;
+    resize:none;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:#000;
+    color:#fff;
+  }
+
+  /* proceed button */
+  .proceed{display:block;width:100%;padding:12px;border-radius:8px;border:none;background:var(--gold);color:#000;font-weight:800;cursor:pointer;margin-top:12px}
+
+  .note{font-size:0.9rem;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Your Cart</h1>
+</header>
+
+<main>
+  <div class="layout">
+
+    <!-- left: cart items -->
+    <section>
+      <div class="cart-list" id="cartList"></div>
+
+      <div style="margin-top:14px">
+        <p class="note">Tip: You can add a tip to support the delivery partner. Cutlery option adds ₹10 when selected.</p>
+      </div>
+
+      <!-- COOKING INSTRUCTIONS ADDED -->
+      <div id="instructionBox">
+        <h4>Cooking Instructions (Optional)</h4>
+        <textarea id="cookingNotes" placeholder="Example: Less spicy, extra sauce, no garlic etc."></textarea>
+      </div>
+      <!-- END -->
+
+    </section>
+
+    <!-- right: summary -->
+    <aside>
+      <div class="summary">
+        <h3>Bill Summary</h3>
+
+        <div class="row"><div class="muted">Subtotal</div><div id="subtotal" class="big">₹0</div></div>
+        <div class="row"><div class="muted">Delivery</div><div id="delivery" class="muted">₹0</div></div>
+        <div class="row"><div class="muted">GST (5%)</div><div id="gst" class="muted">₹0</div></div>
+        <div class="row"><div class="muted">Tip</div><div id="tipAmount" class="muted">₹0</div></div>
+        <div class="row"><div class="muted">Cutlery</div><div id="cutleryFee" class="muted">₹0</div></div>
+        <div class="row"><div class="muted">Coupon Discount</div><div id="couponDisc" class="muted">-₹0</div></div>
+
+        <div class="row" style="border-top:1px dashed rgba(255,255,255,0.04);margin-top:8px;padding-top:12px">
+          <div class="muted">Total Payable</div>
+          <div id="totalPay" class="big">₹0</div>
+        </div>
+
+        <div class="options">
+          <div><strong style="color:var(--gold)">Add a Tip</strong></div>
+          <div class="tip-buttons">
+            <div class="chip" data-tip="40">₹40</div>
+            <div class="chip" data-tip="60">₹60</div>
+            <div class="chip" data-tip="80">₹80</div>
+            <div class="chip" id="customChip">Custom</div>
+          </div>
+
+          <input id="customTipInput" type="number" placeholder="Enter custom tip (₹)" style="padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:#000;color:#fff;display:none;margin-top:8px" min="0">
+
+          <div style="margin-top:8px">
+            <input type="checkbox" id="cutleryToggle"> <label for="cutleryToggle" style="margin-left:6px">Add Cutlery (₹10)</label>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="small" style="margin-bottom:6px;color:var(--muted)"><strong style="color:var(--gold)">Have a coupon?</strong></div>
+            <div class="coupon">
+              <input id="couponInput" placeholder="Enter code e.g. FOOD10" />
+              <button class="apply-btn" id="applyCouponBtn">Apply</button>
+            </div>
+            <div id="couponMsg" class="small" style="margin-top:6px;color:var(--muted)"></div>
+          </div>
+
+          <button id="proceedBtn" class="proceed">Proceed to Address</button>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer style="text-align:center;padding:18px 12px;border-top:2px solid rgba(217,168,27,0.06);color:var(--muted)">
+  © 2025 Foodie Delight
+</footer>
+
+<script>
+/* --------------------------- CONFIG --------------------------- */
+const DELIVERY_THRESHOLD = 499;
+const DELIVERY_FEE = 40;
+const CUTLERY_FEE = 10;
+const GST_PERCENT = 5;
+/* -------------------------------------------------------------- */
+
+function toRupee(x){ return '₹' + x.toFixed(2); }
+function getCart(){ return JSON.parse(localStorage.getItem('cart') || '[]'); }
+function saveCart(c){ localStorage.setItem('cart', JSON.stringify(c)); }
+
+/* ---------------- COOKING INSTRUCTIONS SAVE ---------------- */
+document.getElementById("cookingNotes").addEventListener("input", () => {
+  localStorage.setItem("instructions", document.getElementById("cookingNotes").value);
+});
+
+// Load stored instructions
+document.getElementById("cookingNotes").value = localStorage.getItem("instructions") || "";
+/* ------------------------------------------------------------ */
+
+/* ------------------ CART & BILLING HANDLING ----------------- */
+function renderCart(){
+  const list = document.getElementById('cartList');
+  const cart = getCart();
+  list.innerHTML = '';
+
+  if (!cart.length){
+    list.innerHTML =
+      '<div class="empty"><strong>Your cart is empty</strong><div class="note">Add items from the Menu.</div></div>';
+    updateSummary();
+    return;
+  }
+
+  cart.forEach((it, idx) => {
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <img class="thumb" src="${it.img}" />
+      <div class="item-info">
+        <h4>${it.item}</h4>
+        <p class="small muted">₹${it.price.toFixed(2)}</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="qty-controls">
+          <button data-action="dec" data-idx="${idx}">−</button>
+          <div style="min-width:28px;text-align:center">${it.qty}</div>
+          <button data-action="inc" data-idx="${idx}">+</button>
+        </div>
+
+        <button class="remove-btn" data-action="remove" data-idx="${idx}">Remove</button>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+
+  updateSummary();
+}
+
+function updateSummary(){
+  const cart = getCart();
+  let subtotal = 0;
+  cart.forEach(i => subtotal += i.price * i.qty);
+
+  const delivery = subtotal >= DELIVERY_THRESHOLD ? 0 : (subtotal === 0 ? 0 : DELIVERY_FEE);
+  const gst = subtotal * (GST_PERCENT/100);
+  const tip = +localStorage.getItem('cart_tip') || 0;
+  const cutlery = localStorage.getItem('cart_cutlery') === 'yes' ? CUTLERY_FEE : 0;
+
+  const coupon = JSON.parse(localStorage.getItem('cart_coupon') || 'null');
+  let couponDisc = 0;
+
+  if (coupon){
+    if (coupon.code === 'FOOD10'){
+      couponDisc = subtotal * 0.10;
+    } else if (coupon.code === 'FLAT50' && subtotal >= 300){
+      couponDisc = 50;
+    }
+  }
+
+  const total = Math.max(0, subtotal + delivery + gst + tip + cutlery - couponDisc);
+
+  document.getElementById('subtotal').innerText = toRupee(subtotal);
+  document.getElementById('delivery').innerText = delivery === 0 ? "Free" : toRupee(delivery);
+  document.getElementById('gst').innerText = toRupee(gst);
+  document.getElementById('tipAmount').innerText = toRupee(tip);
+  document.getElementById('cutleryFee').innerText = toRupee(cutlery);
+  document.getElementById('couponDisc').innerText = "-"+toRupee(couponDisc);
+  document.getElementById('totalPay').innerText = toRupee(total);
+
+  localStorage.setItem("orderSummary", JSON.stringify({
+    subtotal, delivery, gst, tip, cutlery, couponDisc, total
+  }));
+}
+
+/* Qty change + remove */
+document.getElementById('cartList').addEventListener('click', (e)=>{
+  const action = e.target.dataset.action;
+  if (!action) return;
+
+  const idx = e.target.dataset.idx;
+  const c = getCart();
+
+  if (action === "inc"){ c[idx].qty++; }
+  if (action === "dec"){ c[idx].qty--; if (c[idx].qty <= 0) c.splice(idx,1); }
+  if (action === "remove"){ c.splice(idx,1); }
+
+  saveCart(c);
+  renderCart();
+});
+
+/* Tip selection */
+document.querySelectorAll('.chip').forEach(ch => {
+  ch.addEventListener('click', ()=> {
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    ch.classList.add('active');
+
+    if (ch.id === "customChip"){
+      document.getElementById('customTipInput').style.display = "block";
+      document.getElementById('customTipInput').value = "";
+      localStorage.setItem('cart_tip', 0);
+    } else {
+      document.getElementById('customTipInput').style.display = "none";
+      localStorage.setItem('cart_tip', ch.dataset.tip);
+      updateSummary();
+    }
+  });
+});
+
+document.getElementById('customTipInput').addEventListener('input',()=>{
+  const v = Math.max(0, Number(document.getElementById('customTipInput').value));
+  localStorage.setItem('cart_tip', v);
+  updateSummary();
+});
+
+/* Cutlery */
+document.getElementById('cutleryToggle').addEventListener('change',()=>{
+  localStorage.setItem("cart_cutlery", document.getElementById('cutleryToggle').checked ? "yes" : "no");
+  updateSummary();
+});
+
+/* Coupon */
+document.getElementById('applyCouponBtn').addEventListener('click',()=>{
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const subtotal = getCart().reduce((s,i)=> s + i.price*i.qty, 0);
+
+  if (code === "FOOD10"){
+    localStorage.setItem("cart_coupon", JSON.stringify({code:"FOOD10"}));
+    document.getElementById("couponMsg").innerText = "10% discount applied.";
+  }
+  else if (code === "FLAT50"){
+    if (subtotal >= 300){
+      localStorage.setItem("cart_coupon", JSON.stringify({code:"FLAT50"}));
+      document.getElementById("couponMsg").innerText = "₹50 discount applied.";
+    } else {
+      document.getElementById("couponMsg").innerText = "FLAT50 requires minimum ₹300.";
+    }
+  }
+  else {
+    document.getElementById("couponMsg").innerText = "Invalid coupon.";
+    return;
+  }
+
+  updateSummary();
+});
+
+/* Proceed */
+document.getElementById("proceedBtn").addEventListener("click",()=>{
+  const cart = getCart();
+  if (!cart.length){ alert("Your cart is empty"); return; }
+
+  const summary = JSON.parse(localStorage.getItem("orderSummary"));
+  const instructions = localStorage.getItem("instructions") || "";
+
+  const payload = {
+    items: cart,
+    summary,
+    instructions
+  };
+
+  localStorage.setItem("pendingOrder", JSON.stringify(payload));
+  window.location.href = "address.html";
+});
+
+/* Init */
+(function(){
+  renderCart();
+})();
+</script>
+
+</body>
+</html>

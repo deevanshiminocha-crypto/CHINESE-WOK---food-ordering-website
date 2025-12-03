@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Signup - Foodie Delight</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid gold;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(6px);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            width: 50%;
+            padding: 10px;
+            cursor: pointer;
+            color: gold;
+            font-weight: bold;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid gold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: gold;
+            border: none;
+            color: black;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #f5d142;
+        }
+
+        a {
+            color: gold;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 style="color:gold;">Welcome Foodie!</h2>
+
+        <div class="tabs">
+            <div class="tab active" id="loginTab" onclick="showLogin()">Login</div>
+            <div class="tab" id="signupTab" onclick="showSignup()">Sign Up</div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+            <p style="margin-top:10px;">
+                <a href="index.html">← Back to Home</a>
+            </p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" class="hidden">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="tel" placeholder="Phone No." required>
+            <input type="password" placeholder="Create Password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+    </div>
+
+<script>
+function showSignup() {
+    document.getElementById('signupForm').classList.remove('hidden');
+    document.getElementById('loginForm').classList.add('hidden');
+
+    document.getElementById('signupTab').classList.add('active');
+    document.getElementById('loginTab').classList.remove('active');
+}
+
+function showLogin() {
+    document.getElementById('loginForm').classList.remove('hidden');
+    document.getElementById('signupForm').classList.add('hidden');
+
+    document.getElementById('loginTab').classList.add('active');
+    document.getElementById('signupTab').classList.remove('active');
+}
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    
+    // TEMPORARY: Direct login without backend (frontend session)
+    localStorage.setItem("loggedIn", "true");
+
+    alert("Login successful!");
+    window.location.href = "index.html";
+});
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    alert("Account created! Please login.");
+    window.location.href = "login.html";
+});
+</script>
+
+
+
+
+</body>
+</html>

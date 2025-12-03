@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chinese Menu — China Wok</title>
+
+  <!-- Responsive premium styles -->
+  <style>
+    :root{
+      --bg:#000;
+      --card:#111;
+      --gold:#d9a81b;
+      --accent:#ff7043;
+      --success:#00c853;
+      --muted:#bdbdbd;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, system-ui, Arial, sans-serif;
+      background:var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:14px 18px;
+      background:linear-gradient(180deg,#0e0e0e 0%, #131313 100%);
+      border-bottom:3px solid rgba(217,168,27,0.12);
+    }
+    .brand {
+      display:flex; align-items:center; gap:12px;
+    }
+    .brand img{width:44px; height:44px; border-radius:8px; background:#fff; padding:5px}
+    .brand h1{font-size:1.15rem; color:var(--gold); margin:0; letter-spacing:0.6px}
+    nav{display:flex; gap:12px; align-items:center}
+    nav a{
+      color:var(--gold); text-decoration:none; padding:6px 10px; font-weight:600;
+      border-radius:6px;
+    }
+    nav a:hover{color:#fff; background:rgba(217,168,27,0.06)}
+
+    /* cart badge */
+    .cart-btn{
+      display:inline-flex; align-items:center; gap:8px; background:transparent; border:1px solid rgba(217,168,27,0.12);
+      padding:8px 10px; border-radius:8px; color:var(--gold); cursor:pointer; font-weight:700;
+    }
+    .cart-count{
+      background:var(--accent); color:#fff; font-weight:700; padding:4px 8px; border-radius:999px; font-size:0.85rem;
+    }
+
+    main{max-width:1200px; margin:24px auto; padding:0 16px;}
+
+    /* grid */
+    .menu-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+    }
+
+    .menu-item{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(217,168,27,0.06);
+      padding:14px;
+      border-radius:12px;
+      transition:transform .22s ease, box-shadow .22s ease;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .menu-item:hover{ transform:translateY(-6px); box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+
+    .menu-item img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      border-radius:10px;
+      display:block;
+    }
+
+    .meta{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
+    .rating{color:var(--gold); font-weight:700}
+    .cal{color:var(--muted); font-size:0.95rem}
+
+    h3{color:var(--gold); margin:0; font-size:1.05rem}
+    p.description{color:#ddd; margin:0; font-size:0.95rem; line-height:1.35}
+
+    .price-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .price{color:#ffd54f; font-weight:800}
+    .kcal{color:var(--muted); font-size:0.9rem}
+
+    /* button row */
+    .actions{display:flex; gap:8px; margin-top:auto; flex-wrap:wrap}
+    .btn{flex:1 1 48%; text-align:center; padding:10px 8px; border-radius:8px; border:none; cursor:pointer;
+         font-weight:800; color:#000; background:var(--gold); transition:transform .15s, background .15s, opacity .15s}
+    .btn:hover{transform:scale(1.03)}
+    .btn.secondary{background:#333; color:var(--gold); border:1px solid rgba(217,168,27,0.15)}
+    .btn.added{background:var(--success)!important; color:#fff}
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      header{padding:12px}
+      .brand h1{font-size:1rem}
+      .menu-item img{height:160px}
+      .btn{font-size:0.95rem}
+    }
+
+    /* small toast */
+    .toast{
+      position:fixed; left:50%; transform:translateX(-50%); bottom:24px;
+      background:#111; color:var(--gold); padding:10px 16px; border-radius:999px; border:1px solid rgba(217,168,27,0.18);
+      box-shadow:0 8px 20px rgba(0,0,0,0.6); display:none; z-index:9999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="logo">
+      <div>
+        <h1>Chinese Wok</h1>
+        <div style="font-size:0.82rem;color:#cfcfcf">Chinese Specials</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="admin.html">Admin</a>
+      <button class="cart-btn" onclick="location.href='cart.html'">
+        Cart <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="menu-container">
+
+      <!-- 1 Wonton Soup -->
+      <article class="menu-item" data-name="Wonton Soup" data-half="120" data-full="200" data-kcal="180">
+        <img src="https://i.pinimg.com/736x/e9/e7/eb/e9e7eb5cea75d1045c32a43faf07361c.jpg" alt="Wonton Soup">
+        <div class="meta">
+          <h3>Wonton Soup</h3>
+          <div class="rating">★ 4.6</div>
+        </div>
+        <p class="description">Light clear broth with soft wontons filled with minced chicken and fresh herbs.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹120</div>
+          <div class="price">Full: ₹200</div>
+          <div class="kcal">180 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 2 Dumplings -->
+      <article class="menu-item" data-name="Dumplings" data-half="140" data-full="240" data-kcal="220">
+        <img src="https://i.pinimg.com/1200x/db/fd/a4/dbfda4943873fad8d84b595282db2bca.jpg" alt="Dumplings">
+        <div class="meta">
+          <h3>Dumplings (6 pcs)</h3>
+          <div class="rating">★ 4.8</div>
+        </div>
+        <p class="description">Steamed or fried dumplings stuffed with spiced chicken & veggies — served with dipping sauce.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹140</div>
+          <div class="price">Full: ₹240</div>
+          <div class="kcal">220 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 3 Hakka Noodles -->
+      <article class="menu-item" data-name="Hakka Noodles" data-half="130" data-full="200" data-kcal="350">
+        <img src="https://i.pinimg.com/1200x/c5/8f/d1/c58fd12b65ef692f88fc641a42eabc6c.jpg" alt="Hakka Noodles">
+        <div class="meta">
+          <h3>Hakka Noodles</h3>
+          <div class="rating">★ 4.7</div>
+        </div>
+        <p class="description">Classic stir-fried noodles tossed with crisp vegetables and savory sauces.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹130</div>
+          <div class="price">Full: ₹200</div>
+          <div class="kcal">350 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 4 Hot & Sour Soup -->
+      <article class="menu-item" data-name="Hot & Sour Soup" data-half="110" data-full="180" data-kcal="160">
+        <img src="https://i.pinimg.com/1200x/da/5b/a0/da5ba0c114565e3f4deedd36ee1f8fc1.jpg" alt="Hot and Sour Soup">
+        <div class="meta">
+          <h3>Hot & Sour Soup</h3>
+          <div class="rating">★ 4.5</div>
+        </div>
+        <p class="description">Tangy and spicy soup with mushrooms, bamboo shoots, and tofu.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹110</div>
+          <div class="price">Full: ₹180</div>
+          <div class="kcal">160 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 5 Fried Rice -->
+      <article class="menu-item" data-name="Fried Rice" data-half="130" data-full="210" data-kcal="420">
+        <img src="https://i.pinimg.com/1200x/ff/f3/a2/fff3a20a802740fe0bc3de086fdce696.jpg" alt="Fried Rice">
+        <div class="meta">
+          <h3>Fried Rice</h3>
+          <div class="rating">★ 4.6</div>
+        </div>
+        <p class="description">Stir-fried rice with mixed vegetables & soy, a beloved classic.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹130</div>
+          <div class="price">Full: ₹210</div>
+          <div class="kcal">420 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 6 Chopsuey -->
+      <article class="menu-item" data-name="Chopsuey" data-half="150" data-full="260" data-kcal="390">
+        <img src="https://i.pinimg.com/1200x/5d/bb/69/5dbb69a3166f078a8e807166e2a1b55e.jpg" alt="Chopsuey">
+        <div class="meta">
+          <h3>Chopsuey</h3>
+          <div class="rating">★ 4.4</div>
+        </div>
+        <p class="description">Mixed vegetables tossed in a thick savory sauce — crunchy and flavorful.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹150</div>
+          <div class="price">Full: ₹260</div>
+          <div class="kcal">390 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 7 Spring Rolls -->
+      <article class="menu-item" data-name="Spring Rolls" data-half="100" data-full="180" data-kcal="300">
+        <img src="https://i.pinimg.com/1200x/74/55/86/7455861056a201b44b68a5ef65e36583.jpg" alt="Spring Rolls">
+        <div class="meta">
+          <h3>Spring Rolls (6 pcs)</h3>
+          <div class="rating">★ 4.3</div>
+        </div>
+        <p class="description">Crispy rolls stuffed with seasoned vegetables — perfect appetizer.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹100</div>
+          <div class="price">Full: ₹180</div>
+          <div class="kcal">300 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+      <!-- 8 Bao Buns -->
+      <article class="menu-item" data-name="Bao Buns" data-half="160" data-full="280" data-kcal="260">
+        <img src="https://i.pinimg.com/1200x/aa/03/c5/aa03c54b36e7556cec559a347638d269.jpg" alt="Bao Buns">
+        <div class="meta">
+          <h3>Bao Buns (2 pcs)</h3>
+          <div class="rating">★ 4.9</div>
+        </div>
+        <p class="description">Soft steamed buns filled with savory filling & special sauce.</p>
+        <div class="price-row">
+          <div class="price">Half: ₹160</div>
+          <div class="price">Full: ₹280</div>
+          <div class="kcal">260 kcal</div>
+        </div>
+        <div class="actions">
+          <button class="btn" data-size="Half">Add Half</button>
+          <button class="btn secondary" data-size="Full">Add Full</button>
+        </div>
+      </article>
+
+    </div> <!-- end grid -->
+  </main>
+
+  <footer style="text-align:center; padding:18px 16px; color:#ccc; border-top:2px solid rgba(217,168,27,0.08)">
+    © 2025 Chinese Wok | All Rights Reserved
+  </footer>
+
+  <!-- toast -->
+  <div id="toast" class="toast">Added to cart</div>
+
+  <!-- SCRIPT: cart handling & responsive button feedback -->
+  <script>
+    // helper: update cart count in header
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      document.getElementById('cartCount').innerText = cart.length;
+    }
+
+    // show small toast
+    function showToast(msg='Added to cart') {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      t.style.opacity = '1';
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(()=>{ t.style.opacity='0'; t.style.display='none'; }, 1400);
+    }
+
+    // Add to cart logic (delegation)
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('.btn');
+      if (!btn) return;
+
+      // find parent menu-item
+      const card = btn.closest('.menu-item');
+      if (!card) return;
+
+      const name = card.dataset.name || card.querySelector('h3').innerText;
+      const kcal = card.dataset.kcal || '';
+      const size = btn.dataset.size || 'Full';
+      const price = parseFloat(card.dataset[ size.toLowerCase() ] || btn.dataset.price || 0) || 0;
+      // build item label with size
+      const itemLabel = `${name} (${size})`;
+
+      // get cart and push
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cart.push({ item: itemLabel, price: price, kcal: kcal, qty: 1 });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+
+      // button feedback
+      const origText = btn.innerText;
+      btn.classList.add('added');
+      btn.innerText = 'Added ✓';
+      setTimeout(()=>{
+        btn.classList.remove('added');
+        btn.innerText = origText;
+      }, 1400);
+
+      // small toast
+      showToast(itemLabel + ' added');
+    });
+
+    // initialize count on page load
+    updateCartCount();
+  </script>
+
+</body>
+</html>

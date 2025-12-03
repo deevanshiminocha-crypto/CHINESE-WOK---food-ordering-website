@@ -1,0 +1,157 @@
+<!DOCTYPE html>  
+<html>
+<head>
+<title>Order Tracking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#000;
+    color:#fff;
+}
+
+header {
+    padding:20px;
+    background:#111;
+    border-bottom:2px solid gold;
+    text-align:center;
+}
+
+.container {
+    padding:20px;
+}
+
+/* ORDER STEPS */
+.progress-container {
+    max-width:600px;
+    margin:0 auto;
+}
+
+.step {
+    padding:15px;
+    margin-bottom:10px;
+    background:#111;
+    border-left:4px solid #444;
+    border-radius:8px;
+}
+
+.active {
+    border-left:4px solid gold;
+    background:#1b1b1b;
+}
+
+.timer {
+    font-size:1.3em;
+    color:gold;
+    text-align:center;
+    margin:10px 0 20px;
+}
+
+/* MAP */
+.map {
+    height:300px;
+    border:2px solid gold;
+    margin:20px;
+    border-radius:10px;
+}
+
+/* HOME BUTTON */
+#backHome {
+    display:block;
+    width:90%;
+    max-width:300px;
+    margin:25px auto;
+    padding:12px;
+    background:gold;
+    color:#000;
+    text-align:center;
+    font-weight:bold;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:1.1em;
+    transition:0.3s;
+}
+
+#backHome:hover {
+    background:#ffcc00;
+}
+
+/* RESPONSIVE FIXES */
+@media (max-width:600px) {
+    .step { font-size:0.9em; }
+    .timer { font-size:1.1em; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 style="color:gold;">Order Tracking</h1>
+</header>
+
+<div class="container">
+
+    <div class="timer">Time Left: <span id="countdown"></span></div>
+
+    <div class="progress-container">
+        <div class="step" id="s1">Order Received</div>
+        <div class="step" id="s2">Preparing</div>
+        <div class="step" id="s3">Cooking</div>
+        <div class="step" id="s4">Packing</div>
+        <div class="step" id="s5">Out For Delivery</div>
+        <div class="step" id="s6">Delivered</div>
+    </div>
+
+</div>
+
+<!-- MAP BELOW -->
+<div id="map" class="map"></div>
+
+<a id="backHome" href="index.html">⬅️ Back to Home</a>
+
+<script>
+// COUNTDOWN TIMER (25 minutes)
+let timeLeft = 25 * 60;
+setInterval(() => {
+    let min = Math.floor(timeLeft / 60);
+    let sec = timeLeft % 60;
+    document.getElementById("countdown").innerHTML = 
+        min + "m " + (sec < 10 ? "0"+sec : sec) + "s";
+    timeLeft--;
+}, 1000);
+
+// ORDER STAGE PROGRESS
+let stage = 1;
+setInterval(() => {
+    if (stage <= 6) {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        document.getElementById("s" + stage).classList.add("active");
+        stage++;
+    }
+}, 4000);
+
+// LIVE MAP (Leaflet)
+var map = L.map('map').setView([19.0760, 72.8777], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {}).addTo(map);
+var marker = L.marker([19.0760, 72.8777]).addTo(map);
+
+// SIMULATED MOVEMENT
+let lat = 19.0760;
+let lng = 72.8777;
+setInterval(() => {
+    lat += (Math.random() - 0.5) * 0.001;
+    lng += (Math.random() - 0.5) * 0.001;
+    marker.setLatLng([lat, lng]);
+    map.setView([lat, lng]);
+}, 3000);
+</script>
+
+<!-- Leaflet Libraries -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Order</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .payment-box {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 500px;
+            color: #fff;
+        }
+
+        .payment-option {
+            margin: 10px 0;
+            padding: 12px;
+            background: #222;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            background: #333;
+        }
+
+        input[type=text], input[type=number] {
+            width: 95%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Confirm Your Order</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<main>
+    <div id="order-summary"></div>
+
+    <!-- PAYMENT SECTION -->
+    <div class="payment-box">
+        <h2>Select Payment Method</h2>
+
+        <!-- COD -->
+        <div class="payment-option" onclick="selectPayment('cod')">
+            💵 Cash on Delivery (COD)
+        </div>
+
+        <!-- UPI -->
+        <div class="payment-option" onclick="selectPayment('upi')">
+            📱 UPI Payment
+        </div>
+
+        <div id="upi-section" class="hidden">
+            <label>Enter UPI ID:</label><br>
+            <input type="text" id="upi-id" placeholder="example@upi">
+        </div>
+
+        <!-- CARD -->
+        <div class="payment-option" onclick="selectPayment('card')">
+            💳 Credit / Debit Card
+        </div>
+
+        <div id="card-section" class="hidden">
+            <label>Card Number:</label><br>
+            <input type="number" id="card-number" placeholder="1234 5678 9012 3456">
+
+            <label>Expiry Date:</label><br>
+            <input type="text" id="card-expiry" placeholder="MM/YY">
+
+            <label>CVV:</label><br>
+            <input type="number" id="card-cvv" placeholder="***">
+        </div>
+
+    </div>
+
+    <button onclick="confirmOrder()" class="btn">Confirm Order</button>
+    <a href="address.html" class="btn">Back</a>
+</main>
+
+<footer>© 2025 Chinese Wok</footer>
+
+<script src="script.js"></script>
+<script>displayOrderSummary();</script>
+
+<script>
+
+// Default selected payment method
+let selectedPayment = null;
+
+function selectPayment(method) {
+    selectedPayment = method;
+
+    // Hide all sections first
+    document.getElementById("upi-section").classList.add("hidden");
+    document.getElementById("card-section").classList.add("hidden");
+
+    // Show chosen section
+    if (method === "upi") {
+        document.getElementById("upi-section").classList.remove("hidden");
+    }
+    if (method === "card") {
+        document.getElementById("card-section").classList.remove("hidden");
+    }
+}
+
+function confirmOrder() {
+
+    if (selectedPayment === null) {
+        alert("Please select a payment method!");
+        return;
+    }
+
+    // Validate UPI
+    if (selectedPayment === "upi") {
+        let upi = document.getElementById("upi-id").value;
+        if (upi.trim() === "") {
+            alert("Please enter your UPI ID.");
+            return;
+        }
+    }
+
+    // Validate CARD
+    if (selectedPayment === "card") {
+        let number = document.getElementById("card-number").value;
+        let expiry = document.getElementById("card-expiry").value;
+        let cvv = document.getElementById("card-cvv").value;
+
+        if (number === "" || expiry === "" || cvv === "") {
+            alert("Please fill all card details.");
+            return;
+        }
+    }
+
+    // Save payment method for tracking page
+    localStorage.setItem("paymentMethod", selectedPayment);
+
+    alert("Order confirmed successfully!");
+
+    // Redirect to tracking page
+    window.location.href = "track.html";
+}
+
+// LOGIN CHECK
+if (localStorage.getItem("loggedIn") !== "true") {
+    alert("Please login to continue.");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

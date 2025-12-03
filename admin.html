@@ -1,0 +1,104 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .help-box {
+            margin: 40px auto;
+            width: 90%;
+            max-width: 600px;
+            background: #111;
+            border: 2px solid gold;
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+        }
+
+        .help-box h2 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+
+        .contact-item {
+            margin: 8px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-item a {
+            color: gold;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .branches {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<main>
+    <h2 style="color:gold;">All Orders</h2>
+    <div id="admin-orders"></div>
+
+    <!-- ⭐ HELP & FEEDBACK BOX ⭐ -->
+    <div class="help-box">
+        <h2>Help & Feedback</h2>
+
+        <div class="contact-item">📞 Contact (India): <b>+91 98765 43210</b></div>
+        <div class="contact-item">📧 Email: <b>support@chinesewok.in</b></div>
+
+        <!-- ⭐ HYPERLINK ADDED HERE ⭐ -->
+        <div class="contact-item">
+            📸 Instagram:
+            <a href="https://www.instagram.com/chinesewokofficial" target="_blank">
+                @chinesewokofficial
+            </a>
+        </div>
+
+        <h3 style="color:gold; margin-top:15px;">Our Delhi Branches</h3>
+        <ul class="branches">
+            <li>Chinese Wok – Connaught Place</li>
+            <li>Chinese Wok – Saket</li>
+            <li>Chinese Wok – Lajpat Nagar</li>
+            <li>Chinese Wok – Karol Bagh</li>
+            <li>Chinese Wok – Rohini</li>
+            <li>Chinese Wok – Dwarka</li>
+            <li>Chinese Wok – Janakpuri</li>
+            <li>Chinese Wok – Punjabi Bagh</li>
+        </ul>
+    </div>
+
+</main>
+
+<footer>© 2025 Chinese Wok</footer>
+
+<script src="script.js"></script>
+<script>
+if (localStorage.getItem("loggedIn") !== "true") {
+    alert("Please login to continue.");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
+
